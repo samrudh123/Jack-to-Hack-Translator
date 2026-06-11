@@ -1,0 +1,179 @@
+function Main.main 7
+push constant 9
+pop local 1
+push constant 1
+pop local 2
+push local 2
+call Conv.new 1
+pop local 0
+push local 1
+push local 1
+call Math.multiply 2
+call Array.new 1
+pop local 5
+push constant 9
+call Array.new 1
+pop local 6
+push constant 0
+pop local 3
+label WHILE_EXP0
+push local 3
+push local 1
+lt
+not
+if-goto WHILE_END0
+push constant 0
+pop local 4
+label WHILE_EXP1
+push local 4
+push local 1
+lt
+not
+if-goto WHILE_END1
+push local 3
+push constant 0
+eq
+push local 3
+push local 1
+push constant 1
+sub
+eq
+or
+push local 4
+push constant 0
+eq
+or
+push local 4
+push local 1
+push constant 1
+sub
+eq
+or
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 5
+push local 3
+push local 1
+call Math.multiply 2
+push local 4
+add
+add
+push constant 0
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto IF_END0
+label IF_FALSE0
+push local 5
+push local 3
+push local 1
+call Math.multiply 2
+push local 4
+add
+add
+push constant 10
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_END0
+push local 4
+push constant 1
+add
+pop local 4
+goto WHILE_EXP1
+label WHILE_END1
+push local 3
+push constant 1
+add
+pop local 3
+goto WHILE_EXP0
+label WHILE_END0
+push local 0
+push local 5
+push local 1
+call Conv.getArrayInput 3
+pop temp 0
+push constant 0
+pop local 3
+label WHILE_EXP2
+push local 3
+push constant 3
+lt
+not
+if-goto WHILE_END2
+push constant 0
+pop local 4
+label WHILE_EXP3
+push local 4
+push constant 3
+lt
+not
+if-goto WHILE_END3
+push local 3
+push constant 3
+call Math.multiply 2
+push local 4
+add
+push constant 4
+eq
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push local 6
+push local 3
+push constant 3
+call Math.multiply 2
+push local 4
+add
+add
+push constant 8
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto IF_END1
+label IF_FALSE1
+push local 6
+push local 3
+push constant 3
+call Math.multiply 2
+push local 4
+add
+add
+push constant 1
+neg
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_END1
+push local 4
+push constant 1
+add
+pop local 4
+goto WHILE_EXP3
+label WHILE_END3
+push local 3
+push constant 1
+add
+pop local 3
+goto WHILE_EXP2
+label WHILE_END2
+push local 0
+push local 6
+call Conv.initFilter 2
+pop temp 0
+push local 0
+call Conv.convolve 1
+pop temp 0
+push local 0
+call Conv.printOutput 1
+pop temp 0
+push local 0
+call Conv.dispose 1
+pop temp 0
+push constant 0
+return

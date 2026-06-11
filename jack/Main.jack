@@ -1,0 +1,51 @@
+class Main {
+    function void main() {
+        var Conv conv;
+        var int len, stride, i, j;
+        var Array matrix, filter;
+        
+        let len = 9;
+        let stride = 1;
+        let conv = Conv.new(stride);
+        let matrix = Array.new(len*len);
+        let filter = Array.new(9);
+
+        let i = 0;
+        while (i < len){
+            let j = 0;
+            while (j < len){
+                if ((i = 0) | (i = (len - 1)) | (j = 0) | (j = (len - 1))){
+                    let matrix[(i*len) + j] = 0;
+                }
+                else{
+                    let matrix[(i*len) + j] = 10;  
+                }
+                let j = j + 1;
+            }
+            let i = i + 1;
+        }
+        do conv.getArrayInput(matrix, len);
+
+        let i = 0;
+        while (i < 3){
+            let j = 0;
+            while (j < 3){
+                if ((i*3 + j) = 4){
+                    let filter[(i*3) + j] = 8;
+                }
+                else{
+                    let filter[(i*3) + j] = -1;
+                }
+                let j = j + 1;
+            }
+            let i = i + 1;
+        }
+        do conv.initFilter(filter);
+
+        do conv.convolve();
+        do conv.printOutput();
+        do conv.dispose();
+
+        return;
+    }
+}

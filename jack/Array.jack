@@ -1,0 +1,13 @@
+class Array
+{
+    function Array new(int size){
+        var int addr;
+        let addr = Memory.alloc(size);
+        return addr;
+    }
+
+    method void dispose(){
+        do Memory.deAlloc(this);
+        return;
+    }
+}
